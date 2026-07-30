@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+/*
+  Terminal-style dark dashboard theme.
+  Tailwind v4 `@theme` exposes these tokens as utilities, e.g.
+  `bg-term-panel`, `text-term-dim`, `border-term-grid`, `text-pos-qb`, etc.
+*/
+@theme {
+  --font-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas,
+    'Courier New', monospace;
+
+  /* Base terminal surface palette */
+  --color-term-bg: #0a0b0e;
+  --color-term-panel: #101319;
+  --color-term-panel2: #161a22;
+  --color-term-grid: #232834;
+  --color-term-line: #2c3340;
+  --color-term-dim: #6b7482;
+  --color-term-muted: #8b95a5;
+  --color-term-text: #cdd4df;
+  --color-term-bright: #f0f4fa;
+
+  /* Signal accents */
+  --color-term-accent: #22d3ee; /* cyan — primary/on-the-clock */
+  --color-term-accent2: #a855f7; /* violet — my slot */
+  --color-term-good: #34d399;
+  --color-term-warn: #fbbf24;
+  --color-term-bad: #f87171;
+
+  /* Fantasy position colors (standard themes) */
+  --color-pos-qb: #ec4899; /* pink   */
+  --color-pos-rb: #22c55e; /* green  */
+  --color-pos-wr: #3b82f6; /* blue   */
+  --color-pos-te: #f97316; /* orange */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+}
+
+body {
+  background: var(--color-term-bg);
+  color: var(--color-term-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+/* Thin, dark, terminal-appropriate scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-term-grid) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-term-grid);
+  border-radius: 4px;
+}
+
+/* Subtle animated pulse for the "on the clock" cell */
+@keyframes term-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.animate-term-pulse {
+  animation: term-pulse 1.2s ease-in-out infinite;
+}

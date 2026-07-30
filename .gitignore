@@ -1,0 +1,30 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*cookie*
+# Virtual environments / deps
+.venv/
+venv/
+env/
+node_modules/
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+# Data / DBs
+*.db
+*.sqlite
+*.sqlite3
+# Build
+frontend/dist/
+frontend/build/
+dist/
+build/
+*.tsbuildinfo
+# Logs
+*.log
+log*.txt
