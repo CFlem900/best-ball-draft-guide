@@ -7,7 +7,7 @@ tuned for the 2026 **"RB Return to Power"** meta.
 ## Setup
 
 ```powershell
-cd "C:\working\UD Best Ball Guide\backend"
+cd backend
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python server.py seed        # create + seed underdog_meta.db
@@ -80,9 +80,12 @@ algorithms:
 
 ## MCP tools
 
-- `get_current_strategy_state(user_id=0)` — roster structure snapshot.
+- `get_current_strategy_state(user_id=0)` — the assembled snapshot: roster
+  shape, committed archetype, live avalanche-fade weights, compliance report,
+  and a ranked next-pick recommendation.
 - `get_player_recommendations(user_id=0, top_n=5)` — ranked next picks with a
   per-component score breakdown and human-readable reasons.
+- `get_available_players(user_id=0)` — the undrafted player pool.
 
 ## `RosterStrategyEngine`
 
@@ -99,20 +102,17 @@ algorithms:
   WR 7-9, plus the active archetype's RB/TE caps; flags cap **violations**,
   unmet-min **pending** requirements, and global **feasibility**.
 
-## MCP tool
+## Registering with an MCP client
 
-`get_current_strategy_state(user_id: int = 0)` returns the assembled snapshot:
-roster shape, committed archetype, live avalanche-fade weights, compliance
-report, and a ranked next-pick recommendation.
-
-To register with an MCP client (e.g. Claude Desktop), point it at:
+To register with an MCP client (e.g. Claude Desktop), point it at the venv
+Python and `server.py` using absolute paths for your checkout:
 
 ```json
 {
   "mcpServers": {
     "underdog-best-ball": {
-      "command": "C:\\working\\UD Best Ball Guide\\backend\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\working\\UD Best Ball Guide\\backend\\server.py"]
+      "command": "<path-to-repo>\\backend\\.venv\\Scripts\\python.exe",
+      "args": ["<path-to-repo>\\backend\\server.py"]
     }
   }
 }

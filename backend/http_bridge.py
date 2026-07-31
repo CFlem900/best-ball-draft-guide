@@ -23,6 +23,7 @@ Run::
 from __future__ import annotations
 
 import argparse
+import os
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -31,7 +32,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlmodel import Session, select
 
-import server
 from server import (
     DB_PATH,
     DraftBoard,
@@ -64,11 +64,12 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# The frontend dev server runs on a different origin (Vite :5173). Allow local
-# cross-origin calls; tighten `allow_origins` for any non-local deployment.
+# The frontend dev server runs on a different origin (Vite :5173). Default to
+# that origin; override with a comma-separated BRIDGE_ALLOW_ORIGINS for any
+# non-local deployment.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=os.environ.get("BRIDGE_ALLOW_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","),
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -233,7 +234,6 @@ def main() -> None:
 
     import uvicorn
 
-    # `server:_ENGINE` etc. are already imported; run this module's `app`.
     uvicorn.run(
         "http_bridge:app" if args.reload else app,
         host=args.host,
@@ -241,8 +241,6 @@ def main() -> None:
         reload=args.reload,
         log_level="info",
     )
-    # Reference imported symbol to keep linters quiet about the re-export.
-    _ = server
 
 
 if __name__ == "__main__":
