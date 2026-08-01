@@ -1,5 +1,7 @@
 # Best Ball Draft Guide
 
+[![CI](https://github.com/CFlem900/best-ball-draft-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/CFlem900/best-ball-draft-guide/actions/workflows/ci.yml)
+
 A real-time draft assistant for Underdog Best Ball fantasy drafts: a Python strategy engine that grades your in-progress draft against historically-successful roster structures and recommends the next pick — served to both an MCP client (Claude Desktop) and a terminal-style React dashboard from **one engine, two transports**.
 
 ```
