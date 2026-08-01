@@ -23,18 +23,19 @@ export const MOCK_BOARD: DraftPick[] = [
   { pick_overall: 72, draft_round: 6, team_slot: 0, position: 'QB', player_name: 'Jalen Hurts' },
   { pick_overall: 73, draft_round: 7, team_slot: 0, position: 'WR', player_name: 'Luther Burden III' },
   { pick_overall: 96, draft_round: 8, team_slot: 0, position: 'RB', player_name: 'Ollie Gordon II' },
-  // The room's recent RB run (avalanche)
-  { pick_overall: 61, draft_round: 6, team_slot: 3, position: 'WR', player_name: 'Chris Olave' },
-  { pick_overall: 62, draft_round: 6, team_slot: 4, position: 'QB', player_name: 'Jayden Daniels' },
-  { pick_overall: 63, draft_round: 6, team_slot: 5, position: 'RB', player_name: 'Kenneth Walker' },
-  { pick_overall: 64, draft_round: 6, team_slot: 6, position: 'RB', player_name: 'James Cook' },
+  // The room's recent RB run (avalanche). Round 6 is an even round, so the
+  // snake runs right-to-left: overall 61 = slot 11, descending to slot 1 at 71.
+  { pick_overall: 61, draft_round: 6, team_slot: 11, position: 'WR', player_name: 'Chris Olave' },
+  { pick_overall: 62, draft_round: 6, team_slot: 10, position: 'QB', player_name: 'Jayden Daniels' },
+  { pick_overall: 63, draft_round: 6, team_slot: 9, position: 'RB', player_name: 'Kenneth Walker' },
+  { pick_overall: 64, draft_round: 6, team_slot: 8, position: 'RB', player_name: 'James Cook' },
   { pick_overall: 65, draft_round: 6, team_slot: 7, position: 'RB', player_name: 'Aaron Jones' },
-  { pick_overall: 66, draft_round: 6, team_slot: 8, position: 'TE', player_name: 'David Njoku' },
-  { pick_overall: 67, draft_round: 6, team_slot: 9, position: 'RB', player_name: 'Chuba Hubbard' },
-  { pick_overall: 68, draft_round: 6, team_slot: 10, position: 'RB', player_name: 'Tony Pollard' },
-  { pick_overall: 69, draft_round: 6, team_slot: 11, position: 'WR', player_name: 'Jerry Jeudy' },
+  { pick_overall: 66, draft_round: 6, team_slot: 6, position: 'TE', player_name: 'David Njoku' },
+  { pick_overall: 67, draft_round: 6, team_slot: 5, position: 'RB', player_name: 'Chuba Hubbard' },
+  { pick_overall: 68, draft_round: 6, team_slot: 4, position: 'RB', player_name: 'Tony Pollard' },
+  { pick_overall: 69, draft_round: 6, team_slot: 3, position: 'WR', player_name: 'Jerry Jeudy' },
   { pick_overall: 70, draft_round: 6, team_slot: 2, position: 'RB', player_name: 'Zamir White' },
-  { pick_overall: 71, draft_round: 7, team_slot: 1, position: 'RB', player_name: 'Rhamondre Stevenson' },
+  { pick_overall: 71, draft_round: 6, team_slot: 1, position: 'RB', player_name: 'Rhamondre Stevenson' },
 ]
 
 /** The undrafted pool for the pick dropdown (mirrors the backend seed). */

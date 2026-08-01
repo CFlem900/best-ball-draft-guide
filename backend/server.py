@@ -994,18 +994,20 @@ def seed_demo(reset: bool = True) -> None:
         (72, 6, 0, "QB", "Jalen Hurts"),
         (73, 7, 0, "WR", "Luther Burden III"),   # rookie
         (96, 8, 0, "RB", "Ollie Gordon II"),      # rookie
-        # the room's most recent picks — a deep RB run (avalanche)
-        (61, 6, 3, "WR", "Chris Olave"),
-        (62, 6, 4, "QB", "Jayden Daniels"),
-        (63, 6, 5, "RB", "Kenneth Walker"),
-        (64, 6, 6, "RB", "James Cook"),
+        # the room's most recent picks — a deep RB run (avalanche).
+        # Round 6 is an even round, so the snake runs right-to-left:
+        # overall 61 belongs to slot 11 and descends to slot 1 at 71.
+        (61, 6, 11, "WR", "Chris Olave"),
+        (62, 6, 10, "QB", "Jayden Daniels"),
+        (63, 6, 9, "RB", "Kenneth Walker"),
+        (64, 6, 8, "RB", "James Cook"),
         (65, 6, 7, "RB", "Aaron Jones"),
-        (66, 6, 8, "TE", "David Njoku"),
-        (67, 6, 9, "RB", "Chuba Hubbard"),
-        (68, 6, 10, "RB", "Tony Pollard"),
-        (69, 6, 11, "WR", "Jerry Jeudy"),
+        (66, 6, 6, "TE", "David Njoku"),
+        (67, 6, 5, "RB", "Chuba Hubbard"),
+        (68, 6, 4, "RB", "Tony Pollard"),
+        (69, 6, 3, "WR", "Jerry Jeudy"),
         (70, 6, 2, "RB", "Zamir White"),
-        (71, 7, 1, "RB", "Rhamondre Stevenson"),
+        (71, 6, 1, "RB", "Rhamondre Stevenson"),
     ]
 
     # --- the player universe -----------------------------------------------
